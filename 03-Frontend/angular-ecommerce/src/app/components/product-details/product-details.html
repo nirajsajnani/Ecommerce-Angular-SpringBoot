@@ -1,0 +1,28 @@
+<div class="container mt-5">
+
+
+    <div class="row">
+
+        @if(productf!=null)
+        {
+        <div class="col-md-6">
+            <img src="{{productf.imageUrl}}" class="shadow-sm">
+        </div>
+        <div class="col-md-6">
+            <h3> {{productf.name}} </h3>
+
+
+            <h2 class="mb-3">{{productf.unitPrice}}</h2>
+
+            <hr>
+
+            <p class="lead">{{productf.description}}</p>
+
+        </div>
+
+        <div>
+            <a routerLink="/products" routerLinkActive="active-link" class="au-btn-submit"> Go to products</a>
+        </div>
+        }
+    </div>
+</div>

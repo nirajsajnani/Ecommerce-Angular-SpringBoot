@@ -1,0 +1,15 @@
+<div class="menu-sidebar-content js-scrollbar1">
+    <nav class="navbar-sidebar">
+        <ul class="list-unstyled navbar-list">
+
+            @for(tempcat of productCategories ; track tempcat.id){
+            <li>
+                <a routerLink="/category/{{tempcat.id}}/{{tempcat.categoryName}}" routerLinkActive="active-link">
+                    {{tempcat.categoryName}}
+                </a>
+            </li>
+            }
+
+        </ul>
+    </nav>
+</div>

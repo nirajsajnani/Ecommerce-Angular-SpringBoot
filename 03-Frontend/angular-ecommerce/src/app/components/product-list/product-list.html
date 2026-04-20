@@ -1,0 +1,45 @@
+{{currentCategoryName}}
+<div class="row">
+
+    <!-- The magical @for loop stamps out a complete visual card for every product! -->
+    @for (tempProduct of products; track tempProduct.sku) {
+
+
+
+
+    <div class="col-md-3">
+        <div class="product-box">
+            <a routerLink="/product/{{tempProduct.id}}" routerLinkActive="active-link">
+                <img src="{{ tempProduct.imageUrl }}" class="img-responsive" alt="Product Image">
+                <h1>{{ tempProduct.name }}</h1>
+            </a>
+            <div class="price">{{ tempProduct.unitPrice | currency:'USD' }}</div>
+            <a href="#" class="primary-btn">Add to cart</a>
+        </div>
+    </div>
+    } @empty {
+
+    <!-- This is exactly where the "no products found" text comes from! -->
+    <div class="col-md-12 alert alert-warning">
+        No products found.
+    </div>
+
+    }
+
+    <div class="d-flex justify-content-center mt-5">
+        <ngb-pagination [(page)]="thepagenumber" [pageSize]="thepagesize" [collectionSize]="totalelements"
+            (pageChange)="Listproducts()">
+        </ngb-pagination>
+
+
+    </div>
+
+    <select #myselect (change)="updatePageSize(myselect.value)">Page Size
+        <option>5</option>
+        <option>10</option>
+        <option>15</option>
+    </select>
+
+
+
+</div>
